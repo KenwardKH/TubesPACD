@@ -143,7 +143,7 @@ Tersedia dua notebook untuk Percobaan Ketiga yang menggunakan struktur folder da
 4. **Output:** Kurva pelatihan, *confusion matrix*, tabel `TP/TN/FP/FN`, dan grafik perbandingan tersimpan di `./outputs_mangrocoat_deit/`.
 
 ### b. Skenario Non-Pretrained / From-Scratch (`MangroCoAt_DeiT_Mangrove_Classification_non_pretrained.ipynb`)
-1. Buka `MangroCoAt_DeiT_Mangrove_Classification_non_pretrained.ipynb` di Google Colab dengan runtime **GPU L4** (sangat disarankan karena pelatihan dari nol memakan waktu sekitar 2,3 jam pada L4).
+1. Buka `MangroCoAt_DeiT_Mangrove_Classification_non_pretrained.ipynb` di Google Colab dengan runtime **GPU L4** (Native BF16).
 2. Klik **Runtime → Run all** dan izinkan *Mount Google Drive*.
 3. Notebook melatih ulang seluruh arsitektur `MangroCoAt-DeiT` tanpa bobot *ImageNet* (`pretrained=False`) dengan konfigurasi khusus *from-scratch* (3-Fold Kematangan 60 epoch, 1-Fold Buah & Daun 55 epoch, *warmup* 8 epoch, LR `3e-4` / `5e-4`, *weight decay* `0,05`, augmentasi geometrik ringan `USE_SCRATCH_AUG=True`) serta **Benchmark Base CoAtNet & Base DeiT3 Non-Pretrained (35 epoch)**.
 4. **Output:** Seluruh hasil evaluasi dan grafik tersimpan di `./outputs_mangrocoat_deit_non_pretrained/`.
