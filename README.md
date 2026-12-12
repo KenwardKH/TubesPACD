@@ -13,9 +13,6 @@ Repositori ini berisi seluruh *source code* eksperimen, dokumentasi konfigurasi,
 | **Kenward Keene Hermanto** | 231402081 |
 | **Jaysha Anbiya Harris** | 231402133 |
 
-- **Dosen Pengampu:** Prof. Dr. Romi Fadillah Rahmat B.Comp.Sc., M.Sc.
-- **Program Studi:** Teknologi Informasi, Fasilkom-TI, Universitas Sumatera Utara
-- **Dataset Resmi:** [Google Drive Dataset Mangrove PACD 2026](https://drive.google.com/drive/folders/1hj-LL7Sx8WCs5q7kzQ32BQR8bnUk_kMQ?usp=sharing)
 - **Repositori GitHub:** [https://github.com/KenwardKH/TubesPACD](https://github.com/KenwardKH/TubesPACD)
 
 ---
@@ -28,30 +25,6 @@ Repositori ini berisi seluruh *source code* eksperimen, dokumentasi konfigurasi,
 | **Percobaan 2** | `MViTv_SmallECA_Updated.ipynb` | MViTv2-Small + ECA (*Multi-Task Learning*) + Pencarian Hyperparameter & Ablasi ECA | 224×224 | Google Colab **Tesla T4** (FP16 AMP) |
 | **Percobaan 3 (Utama — Pretrained)** | `MangroCoAt_DeiT_Mangrove_Classification_updated.ipynb` | Dual-Backbone CoAtNet-RMLP-2-384 + DeiT3-Base-384 + 30 fitur LZ-CGD (FiLM) + 5-Fold CV & Benchmark Base | 384×384 | Google Colab **NVIDIA L4** (Native BF16) / T4 (FP16) |
 | **Percobaan 3 (Non-Pretrained / From-Scratch)** | `MangroCoAt_DeiT_Mangrove_Classification_non_pretrained.ipynb` | Arsitektur MangroCoAt-DeiT dilatih dari nol (`pretrained=False`), 3-Fold CV Kematangan & Benchmark Base | 384×384 | Google Colab **NVIDIA L4** (Native BF16) |
-
----
-
-## Ringkasan Hasil Evaluasi (Data Uji Bersih, 0% Data Leak)
-
-| Percobaan & Model | Kematangan Buah | Spesies Buah | Jenis Daun | Rata-rata Akurasi | Mean Macro-F1 |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **ZoomMaxViT** (`USE_SSR=True`) | 93,69% (n=301) | 100,00% (n=272) | 100,00% (n=125) | **97,90%** | 0,9789 |
-| **ZoomMaxViT** (`USE_SSR=False` / Ablasi) | 96,01% (n=301) | 100,00% (n=272) | 100,00% (n=125) | **98,67%** | 0,9867 |
-| **MViTv2-Small + ECA** (`pretrained_eca`) | 96,97% (n=198) | 99,61% (n=256) | 100,00% (n=124) | **98,86%** | 0,9879 |
-| **MangroCoAt-DeiT** (*Non-Pretrained*) | 96,68% (n=301) | 100,00% (n=272) | 100,00% (n=124) | **98,89%** | 0,9889 |
-| **MangroCoAt-DeiT** (*Pretrained* — Utama) | **99,34%** (n=301) | **100,00%** (n=272) | **100,00%** (n=124) | **99,78%** | **0,9978** |
-
----
-
-## Ringkasan Audit Dataset, Pembagian Data, & Pra-Pemrosesan
-
-Seluruh notebook menerapkan pemeriksaan *hash* MD5 untuk menghapus duplikat internal serta mencegah kebocoran data (*data leakage*) antara *Training*, *Validation*, dan *Testing* (`Train ∩ Test = 0`), serta mengisolasi 4.125 file pada folder `augmented/` daun agar evaluasi daun murni pada 825 citra asli.
-
-| Tugas | Data Awal (Latih / Uji) | Data Bersih Final (Train / Val / Test) | Pra-Pemrosesan & Kebijakan Augmentasi |
-| :--- | :--- | :--- | :--- |
-| **Kematangan Buah** | 1.163 / 320 *(Percobaan 2: 830 / 480 incl. kelas 3)* | • **Exp 1:** 705 / 118 / 301<br>• **Exp 2:** 555 / 99 / 198 *(352 dgn kelas 3)*<br>• **Exp 3:** 823 (5-Fold, ~658/165) / 301 | • **Exp 1:** SSR 35% (diuji ablasi tanpa SSR) + 2-Pass RoI-Zoom (+20% margin), 0% augmentasi<br>• **Exp 2:** Letterbox 224×224 + Color Aug (brightness/contrast/saturation)<br>• **Exp 3:** Color-Pure Letterbox 384×384 (Stream A) + RoI Crop margin 12% (Stream B) + 30 fitur LZ-CGD; 0% augmentasi pada Pretrained, augmentasi geometrik ringan pada Non-Pretrained |
-| **Spesies Buah** | 1.088 / 272 *(Percobaan 2: 674 / 272)* | • **Exp 1:** 905 / 151 / 272<br>• **Exp 2:** 570 / 101 / 256<br>• **Exp 3:** 1.056 (1-Fold, ~845/211) / 272 | • **Exp 1 & 3:** *Propagule Fold* (memangkas tepi hitam, membelah pangkal–ujung, menumpuk vertikal sehingga detail ~4,3× lebih besar)<br>• **Exp 2:** Letterbox 224×224 + Color Aug & H-Flip |
-| **Jenis Daun** | 825 asli (+4.125 `augmented/` diisolasi) | • **Exp 1:** 577 / 123 / 125<br>• **Exp 2:** 577 / 124 / 124<br>• **Exp 3:** 701 (1-Fold, ~561/140) / 124 | • **Exp 1 & 3:** *Lab-Otsu Tight-Crop* (margin 5%; *Adaptive Edge-Color* pada Exp 3) sehingga detail urat daun ~7,5× lebih jelas<br>• **Exp 2:** Letterbox 224×224 + Color Aug & H-Flip |
 
 ---
 
